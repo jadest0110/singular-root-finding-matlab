@@ -1,0 +1,17 @@
+# MATLAB temporary and autosave files
+*.asv
+*.m~
+*.autosave
+
+# MATLAB cache and generated files
+slprj/
+*.slxc
+codegen/
+*.mex*
+
+# Generated results
+results/
+
+# Operating system files
+.DS_Store
+Thumbs.db
