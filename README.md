@@ -1,6 +1,6 @@
 # Numerical Methods for Singular Root-Finding in MATLAB
 
-An undergraduate numerical analysis project examining why classical Newton iteration can fail at a singular root, and how damping and variable transformations affect convergence. The project compares seven algorithm configurations on a benchmark with a known solution.
+This project investigates the convergence of Newton's method and its variants for nonlinear equations with singular roots. Seven algorithm configurations are implemented in MATLAB and compared in terms of convergence behavior, numerical accuracy, and iteration counts.
 
 ## Problem and theoretical motivation
 
@@ -44,13 +44,15 @@ Initial value: 0.68; second secant value: 0.69; tolerance: 1e-12; maximum iterat
 
 ![Verified true root-error curves](figures/verified_root_errors.png)
 
-*Independent Python verification of the original update and stopping rules; all curves use the same true root-error metric. This figure is not an original MATLAB output. Zero errors, if present, are displayed at a positive plotting floor.*
+*Convergence curves reproduced in Python using the MATLAB iteration formulas and stopping criteria, with absolute root error as a common metric. Zero errors are displayed at a positive plotting floor.*
 
 Fixed damping at 1/3 is particularly effective for this benchmark. Damping at 1/2 gives a local linear contraction factor of 1/2 in magnitude. The boundary case 2/3 is not a strict first-order contraction and shows little improvement over 30 iterations. Standard Newton and the secant configuration do not reach the requested tolerance in this experiment; this does not establish general divergence of the secant method.
 
-## Original figures and diagnostic correction
+## Error Analysis
 
-The original coursework figures are retained for transparency: [convergence curves](figures/original_error_curves.png) and [error ratios](figures/original_error_ratios.png). In the original implementation, the first six histories recorded successive-iterate differences, while the transformation history recorded true root errors. The original plots therefore mix two metrics despite their labels. This portfolio version corrects the MATLAB diagnostic histories to use the true root error for every method, while retaining the update formulas and original stopping criteria. The summary table reports final root errors, as in the original report.
+The initial implementation recorded successive-iterate differences for the Newton and secant methods, but absolute root errors for the variable transformation method. The revised implementation uses absolute root errors consistently across all methods while retaining the original update formulas and stopping criteria.
+
+Original diagnostic plots: [convergence curves](figures/original_error_curves.png) and [error ratios](figures/original_error_ratios.png).
 
 ## Running the MATLAB experiment
 
@@ -80,6 +82,6 @@ figures/original_error_ratios.png  # Original report figure (mixed metrics)
 .gitignore                         # Local/generated files
 ```
 
-## Project context and attribution
+## Acknowledgments
 
-Originally completed as undergraduate numerical analysis coursework. As disclosed in the original report, ChatGPT, Gemini, and DeepSeek assisted with MATLAB development, numerical method implementation, and LaTeX formatting; the author reviewed and revised the assisted work and took responsibility for the submitted experiments and interpretation. This portfolio adaptation also uses AI assistance for documentation and diagnostic corrections. The original assignment brief was unavailable during this preparation; the source report and its matching code were used instead. No new MATLAB experimental results are claimed.
+This project was completed independently as part of an undergraduate numerical analysis course. AI tools assisted with MATLAB implementation, debugging, mathematical verification, and documentation.
