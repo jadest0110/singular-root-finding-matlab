@@ -82,6 +82,6 @@ figures/original_error_ratios.png  # Original report figure (mixed metrics)
 .gitignore                         # Local/generated files
 ```
 
-## Acknowledgments
+## Project context
 
-This project was completed independently as part of an undergraduate numerical analysis course. AI tools assisted with MATLAB implementation, debugging, mathematical verification, and documentation.
+This project was completed as part of an undergraduate numerical analysis course.
